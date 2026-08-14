@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-brand:         #9b20d9;
+  --color-brand-light:   #c945f0;
+  --color-brand-dim:     #7a18ad;
+  --color-brand-glow:    rgba(155, 32, 217, 0.35);
+  --color-brand-surface: rgba(155, 32, 217, 0.07);
+  --color-brand-border:  rgba(155, 32, 217, 0.25);
+
+  /* Background layers */
+  --color-bg:            #08070f;
+  --color-bg-2:          #0d0b18;
+  --color-surface:       rgba(255, 255, 255, 0.03);
+  --color-surface-hover: rgba(255, 255, 255, 0.06);
+
+  /* Border */
+  --color-border:        rgba(255, 255, 255, 0.07);
+  --color-border-accent: rgba(155, 32, 217, 0.3);
+
+  /* Text hierarchy */
+  --color-text:          #ffffff;
+  --color-text-2:        #d4d4d8;
+  --color-text-muted:    #a1a1aa;
+  --color-text-dim:      #52525b;
+
+  /* Semantic */
+  --color-success:       #00ffaa;
+  --color-danger:        #ff2060;
+  --color-warning:       #ffaa00;
+
+  /* Fonts */
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-heading: 'Montserrat', 'Inter', sans-serif;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-btn:  10px;
+
+  /* Shadows */
+  --shadow-brand: 0 0 24px rgba(155, 32, 217, 0.4);
+  --shadow-card:  0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(155,32,217,0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(155,32,217,0.7); }
+
+/* ── Glass panel ─────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-brand {
+  background: rgba(155, 32, 217, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(155, 32, 217, 0.25);
+  box-shadow: 0 4px 24px rgba(155, 32, 217, 0.15);
+}
+
+/* ── Gradient text ───────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #c945f0 0%, #9b20d9 60%, #7a18ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Ambient blobs ───────────────────────────────────── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: float 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 50px) scale(1.08); }
+}
+
+/* ── Fade-in animation ───────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.fade-up-delay-1 { animation-delay: 80ms; }
+.fade-up-delay-2 { animation-delay: 160ms; }
+.fade-up-delay-3 { animation-delay: 240ms; }
+
+/* ── PIN dots ────────────────────────────────────────── */
+@keyframes pinPop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pin-dot-filled { animation: pinPop 0.2s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* ── Shimmer skeleton ────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+/* ── Safe area spacing ───────────────────────────────── */
+.safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.safe-top    { padding-top: max(0px, env(safe-area-inset-top)); }
